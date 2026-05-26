@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 95vw;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.score-container, .high-score-container {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 25px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.score-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.combo-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    padding: 20px 40px;
+    border-radius: 15px;
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.combo-display.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    animation: comboPulse 0.5s ease-in-out;
+}
+
+.combo-text {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.combo-count {
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+@keyframes comboPulse {
+    0% { transform: translate(-50%, -50%) scale(0.5); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.cell.filled {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cell.preview {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.cell.clearing {
+    animation: clearAnimation 0.5s ease-out forwards;
+}
+
+@keyframes clearAnimation {
+    0% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+    100% { 
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.shapes-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.shape-preview {
+    display: grid;
+    gap: 2px;
+    cursor: grab;
+    transition: transform 0.2s ease;
+}
+
+.shape-preview:hover {
+    transform: scale(1.1);
+}
+
+.shape-preview.dragging {
+    cursor: grabbing;
+    opacity: 0.8;
+    transform: scale(1.2);
+    z-index: 1000;
+    position: fixed;
+    pointer-events: none;
+}
+
+.shape-cell {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.game-over.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.game-over-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.game-over h2 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.game-over p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+#restart-btn {
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#restart-btn:active {
+    transform: translateY(0);
+}
+
+/* Цвета для блоков */
+.color-1 { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); }
+.color-2 { background: linear-gradient(135deg, #4ecdc4, #44a3d6); }
+.color-3 { background: linear-gradient(135deg, #45b7d1, #96ceb4); }
+.color-4 { background: linear-gradient(135deg, #feca57, #ff9ff3); }
+.color-5 { background: linear-gradient(135deg, #5f27cd, #54a0ff); }
+.color-6 { background: linear-gradient(135deg, #00d2d3, #54a0ff); }
+.color-7 { background: linear-gradient(135deg, #ff9ff3, #feca57); }
+
+/* Анимация появления очков */
+.score-popup {
+    position: absolute;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    pointer-events: none;
+    animation: scoreFloat 1s ease-out forwards;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes scoreFloat {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px) scale(1.5);
+        opacity: 0;
+    }
+}
